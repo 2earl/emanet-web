@@ -112,6 +112,8 @@ function layout(meta: Meta, body: string, company: Company): string {
   const t = meta.lang === 'tr';
   const url = `https://emanet.dev${meta.path}`;
   const alt = meta.alternate;
+  // Legal pages are in Turkish: their sections are on the Turkish front page.
+  const home = t ? '/' : '/en';
   return `<!doctype html>
 <html lang="${meta.lang}">
 <head>
@@ -133,13 +135,15 @@ ${(meta.jsonLd ?? []).map((item) => `<script type="application/ld+json">${jsonLd
 <body>
 <a class="skip" href="#main">${t ? 'İçeriğe geç' : 'Skip to content'}</a>
 <header class="top">
-  <a class="brand" href="${t ? '/' : '/en'}">${MARK}<span>Emanet</span></a>
-  <nav aria-label="${t ? 'Uygulamalar' : 'Apps'}">
-    <a href="${KURUMSAL}">${t ? 'Kurumlar' : 'Companies'}</a>
-    <a href="${SAHA}">${t ? 'Saha görevlileri' : 'Field agents'}</a>
-    <a href="${t ? '/' : '/en'}#contact">${t ? 'İletişim' : 'Contact'}</a>
+  <a class="brand" href="${home}">${MARK}<span>Emanet</span></a>
+  <nav aria-label="${t ? 'Bu sitede' : 'On this site'}">
+    <a href="${home}#how">${t ? 'Nasıl işler' : 'How it works'}</a>
+    <a href="${home}#companies">${t ? 'Kurumlar' : 'Companies'}</a>
+    <a href="${home}#agents">${t ? 'Saha görevlileri' : 'Field agents'}</a>
+    <a href="${home}#contact">${t ? 'İletişim' : 'Contact'}</a>
     ${alt ? `<a href="${alt.path}" hreflang="${alt.lang}" lang="${alt.lang}">${alt.lang === 'en' ? 'English' : 'Türkçe'}</a>` : ''}
   </nav>
+  <a class="button ghost signin" href="/giris"${t ? '' : ' hreflang="en"'}>${t ? 'Giriş' : 'Sign in'}</a>
 </header>
 <main id="main">
 ${body}
@@ -192,6 +196,7 @@ interface Front {
   contact: string;
   newCompany: string;
   newCompanyCta: string;
+  newCompanyMail: string;
   newCompanySubject: string;
   existing: string;
   faqH: string;
@@ -206,7 +211,7 @@ const FRONT: Record<Lang, Front> = {
       'Emanet, alacaklıların yakalama şerhli araçlarını doğrulanmış saha görevlileriyle bulur, kolluğa bildirir ve yediemine teslimi belgeler. Ücret yalnızca teslimde.',
     h1: 'Yakalama şerhli aracınız, yediemine kadar.',
     lede: 'Alacaklılar araçlarını ekler. Kimliği doğrulanmış saha görevlileri bu araçları sokakta arar; gördüklerinde 112’yi arar. Kolluk aracı yakalar ve yediemine teslim eder. Siz her adımı belgeleriyle görürsünüz ve yalnızca teslim edilen araç için ödersiniz.',
-    forCompanies: 'Kurumlar için giriş',
+    forCompanies: 'Kurumunuz için davet isteyin',
     forAgents: 'Saha görevlisi olun',
     example: 'Örnek bir dosya',
     steps: [
@@ -242,8 +247,9 @@ const FRONT: Record<Lang, Front> = {
       'Ekibiniz 2earl hesaplarıyla, iki adımlı doğrulamayla ve rollerle girer.',
       'Veriler AB’de, KVKK’ya ve bankaların destek hizmeti kurallarına uygun sözleşmeyle.',
     ],
-    companiesCta: 'Emanet Kurumsal’a giriş yapın',
-    companiesAsk: 'Kurumunuz henüz Emanet’te değil mi? Davet isteyin',
+    companiesCta: 'Davet isteyin',
+    companiesAsk:
+      'Emanet’e davetle girilir. Kurumunuz zaten kullanıyorsa sağ üstteki Giriş ile 2earl hesabınızla girin.',
     agentsH: 'Saha görevlileri',
     agents: [
       'Kendi saatinizde, kendi şehrinizde araç arayın.',
@@ -277,7 +283,8 @@ const FRONT: Record<Lang, Front> = {
     contact: 'Kurumunuzu Emanet’e almak veya sorularınız için',
     newCompany:
       'Emanet Kurumsal’a davetle girilir. Kurumunuzu tanıtın; sözleşmeyi ve fiyat listesini birlikte hazırlayalım, ekibinize davet gönderelim.',
-    newCompanyCta: 'Bize yazın',
+    newCompanyCta: 'Davet isteyin',
+    newCompanyMail: 'Önce konuşmak isterseniz:',
     newCompanySubject: 'Emanet Kurumsal hakkında',
     existing:
       'Zaten kullanıyor musunuz? Sorularınızı uygulamanın içinden, Emanet Kurumsal’da “Destek”, Emanet Saha’da “Yardım” bölümünden gönderin; yanıtı orada görürsünüz.',
@@ -286,6 +293,14 @@ const FRONT: Record<Lang, Front> = {
       [
         'Ne kadar ödüyoruz?',
         'Yalnızca yediemine teslim edilen araç için, sözleşmenizdeki fiyat listesine göre bir ücret. Ücret aracı eklediğiniz anda sabitlenir; bulunmayan, geri çektiğiniz ya da süresi dolan dosya için ücret yoktur.',
+      ],
+      [
+        'Aynı araç için başka bir alacaklı da varsa?',
+        'Her alacaklının dosyası ayrıdır ve birbirini görmez. Araç teslim edildiğinde o anda etkin dosyası olan her alacaklı kendi ücretini öder; saha görevlisine bir kez ödenir. Araç zaten yedieminde iken eklenen dosya için ücret alınmaz.',
+      ],
+      [
+        'Nasıl giriş yapılır?',
+        'Sağ üstteki Giriş ile, 2earl hesabınızla. Hesabınız kurumunuzun ekibindeyse Emanet Kurumsal’a, saha görevlisiyseniz Emanet Saha’ya gidersiniz; ikisi birden varsa siz seçersiniz.',
       ],
       [
         'Aracı kim yakalıyor?',
@@ -316,7 +331,7 @@ const FRONT: Record<Lang, Front> = {
       'Emanet helps creditors in Turkey find vehicles under seizure orders with verified field agents, reports them to the police and documents their delivery into custody. You pay only on delivery.',
     h1: 'Your vehicle under a seizure order, all the way into custody.',
     lede: 'Creditors add their vehicles. Verified field agents look for them on the street and call 112 when they see one. The police take the vehicle into a custodian car park. You see every step with its documents, and you pay only for vehicles that reach custody.',
-    forCompanies: 'Sign in for companies',
+    forCompanies: 'Ask for an invitation',
     forAgents: 'Become a field agent',
     example: 'An example case',
     steps: [
@@ -352,8 +367,9 @@ const FRONT: Record<Lang, Front> = {
       'Your team signs in with 2earl accounts, two-step verification and roles.',
       'Data in the EU, under an agreement written for KVKK and banks’ outsourcing rules.',
     ],
-    companiesCta: 'Sign in to Emanet Kurumsal',
-    companiesAsk: 'Not on Emanet yet? Ask for an invitation',
+    companiesCta: 'Ask for an invitation',
+    companiesAsk:
+      'Emanet is by invitation. If your company already uses it, sign in with your 2earl account from Sign in at the top.',
     agentsH: 'Field agents',
     agents: [
       'Look for vehicles in your own city, on your own time.',
@@ -387,7 +403,8 @@ const FRONT: Record<Lang, Front> = {
     contact: 'To bring your company to Emanet, or with any question',
     newCompany:
       'Emanet Kurumsal is by invitation. Tell us about your company; we prepare the agreement and the price list with you and invite your team.',
-    newCompanyCta: 'Write to us',
+    newCompanyCta: 'Ask for an invitation',
+    newCompanyMail: 'To talk first:',
     newCompanySubject: 'About Emanet Kurumsal',
     existing:
       'Already using Emanet? Ask from inside the app, under Support in Emanet Kurumsal or Help in Emanet Saha; the answer appears there.',
@@ -396,6 +413,14 @@ const FRONT: Record<Lang, Front> = {
       [
         'What do we pay?',
         'A fee only for vehicles that reach a custodian car park, by the price list in your agreement. The fee is fixed when you add the vehicle; nothing is due for a case that is not found, that you withdraw or that expires.',
+      ],
+      [
+        'What if another creditor wants the same vehicle?',
+        'Each creditor’s case is separate and neither sees the other. When the vehicle is delivered, every creditor with an active case at that moment pays its own fee; the agent is paid once. A case added while the vehicle is already in custody costs nothing.',
+      ],
+      [
+        'How do we sign in?',
+        'With Sign in at the top, using your 2earl account. If your account is on your company’s team you go to Emanet Kurumsal; if you are a field agent, to Emanet Saha; if both, you choose.',
       ],
       [
         'Who seizes the vehicle?',
@@ -430,7 +455,7 @@ export function front(lang: Lang, company: Company): string {
     <h1>${f.h1}</h1>
     <p class="lede">${f.lede}</p>
     <p class="ctas">
-      <a class="button" href="${KURUMSAL}">${f.forCompanies}</a>
+      <a class="button" href="${KURUMSAL}/request">${f.forCompanies}</a>
       <a class="button ghost" href="${SAHA}">${f.forAgents}</a>
     </p>
   </div>
@@ -453,7 +478,7 @@ export function front(lang: Lang, company: Company): string {
   ${f.trust.map(([h, p], i) => `<div>${icon(TRUST_ICONS[i] ?? 'check')}<div><strong>${h}</strong><span>${p}</span></div></div>`).join('')}
 </section>
 
-<section class="how">
+<section class="how" id="how">
   <h2>${f.how}</h2>
   <ol>
     ${f.howSteps.map(([h, p], i) => `<li><span class="how-icon">${icon(HOW_ICONS[i] ?? 'check')}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}
@@ -461,14 +486,14 @@ export function front(lang: Lang, company: Company): string {
 </section>
 
 <section class="audiences">
-  <div>
+  <div id="companies">
     <span class="aud-icon">${icon('partners')}</span>
     <h2>${f.companiesH}</h2>
     <ul>${f.companies.map((x) => `<li>${x}</li>`).join('')}</ul>
-    <p><a class="button" href="${KURUMSAL}">${f.companiesCta}</a></p>
-    <p><a href="${KURUMSAL}/request">${f.companiesAsk}</a></p>
+    <p><a class="button" href="${KURUMSAL}/request">${f.companiesCta}</a></p>
+    <p class="small">${f.companiesAsk}</p>
   </div>
-  <div>
+  <div id="agents">
     <span class="aud-icon">${icon('agents')}</span>
     <h2>${f.agentsH}</h2>
     <ul>${f.agents.map((x) => `<li>${x}</li>`).join('')}</ul>
@@ -510,7 +535,8 @@ export function front(lang: Lang, company: Company): string {
     <div>
       <h3>${f.companiesH}</h3>
       <p>${f.newCompany}</p>
-      <p><a class="button" href="mailto:${CONTACT}?subject=${encodeURIComponent(f.newCompanySubject)}">${f.newCompanyCta}</a></p>
+      <p><a class="button" href="${KURUMSAL}/request">${f.newCompanyCta}</a></p>
+      <p class="small">${f.newCompanyMail} <a href="mailto:${CONTACT}?subject=${encodeURIComponent(f.newCompanySubject)}">${CONTACT}</a></p>
     </div>
     <div>
       <p>${f.existing}</p>

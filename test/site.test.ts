@@ -29,12 +29,26 @@ describe('emanet.dev', () => {
     expect(html).toContain('iletisim@emanet.dev');
     const en = await (await get('/en')).text();
     expect(en).toContain('<html lang="en">');
-    expect(en).toContain('Sign in to Emanet Kurumsal');
+    // One sign-in for everyone, in the header; the rest of the page asks for an invitation.
+    expect(html.match(/href="\/giris"/g)).toHaveLength(1);
+    expect(html).toContain('>Giriş</a>');
+    expect(en).toContain('>Sign in</a>');
+    expect(html).not.toContain('Kurumlar için giriş');
+    expect(html).toContain('href="https://kurumsal.emanet.dev/request"');
     // A new company has a way in, and existing users are sent to support inside the apps.
     expect(html).toContain('mailto:iletisim@emanet.dev?subject=');
     expect(html).toContain('id="contact"');
     expect(html).toContain('<details><summary>Ne kadar ödüyoruz?</summary>');
     expect(en).toContain('under Support in Emanet Kurumsal or Help in Emanet Saha');
+  });
+
+  it('sends Giriş to the one sign-in that lands by role, and keeps it out of search', async () => {
+    for (const path of ['/giris', '/login', '/en/login']) {
+      const response = await get(path);
+      expect(response.status).toBe(302);
+      expect(response.headers.get('Location')).toBe('https://kurumsal.emanet.dev/giris');
+    }
+    expect(await (await get('/robots.txt')).text()).toContain('Disallow: /giris');
   });
 
   it('sets no cookie, runs no script and is safe to frame nowhere', async () => {

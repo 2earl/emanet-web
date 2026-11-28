@@ -1373,3 +1373,31 @@ label {
 a.brand {
   color: var(--fg);
 }
+
+/* ---- One sign-in for everyone: brand, the site's sections, then Giriş ---------------------------- */
+.top nav {
+  margin-left: auto;
+}
+
+.top .signin {
+  min-height: 2.5rem;
+  padding: 0.45rem 1.1rem;
+}
+
+@media (max-width: 40rem) {
+  /* Brand and Giriş share the first row; the sections wrap below. */
+  .top nav {
+    order: 3;
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .top .signin {
+    margin-left: auto;
+  }
+}
+
+p.small {
+  font-size: 0.9rem;
+  color: var(--muted);
+}

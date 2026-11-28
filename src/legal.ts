@@ -79,8 +79,8 @@ export function privacy(c: Company): LegalPage {
             ],
             [
               'Davet isteyenler (kurumu henüz Emanet’te olmayanlar)',
-              'Ad soyad, iş e-postası, isteğe bağlı olarak telefon ve unvan, kurumun adı ve türü, tahmini araç sayısı, yazdığınız mesaj, 2earl hesabının tekil kimliği, isteğin zamanı',
-              'Davet isteğini değerlendirmek ve yanıtlamak, kurumunuzu davet etmek',
+              'Ad soyad, iş e-postası, isteğe bağlı olarak telefon ve unvan, kurumun adı ve türü, tahmini araç sayısı, yazdığınız mesaj, 2earl hesabının tekil kimliği, isteğin zamanı; otomatik isteklere karşı denetim için Cloudflare Turnstile’ın tarayıcınızdan topladığı teknik sinyaller ve IP adresi',
+              'Davet isteğini değerlendirmek ve yanıtlamak, kurumunuzu davet etmek; formu otomatik ve kötü niyetli isteklere karşı korumak',
               '(c) sözleşmenin kurulmasıyla doğrudan ilgili olması; (f) meşru menfaat (kötüye kullanımın önlenmesi)',
             ],
             [
@@ -110,7 +110,7 @@ export function privacy(c: Company): LegalPage {
           'Alacaklı kurumlara: kendi dosyalarının durumu ve teslim belgeleri. Saha görevlisinin kimliği alacaklıya verilmez.',
           'Yetkili kamu kurum ve kuruluşlarına (kolluk, icra daireleri, mahkemeler, vergi idaresi): kanunun öngördüğü hallerde ve talep üzerine.',
           'Bankalara ve elektronik fatura hizmet sağlayıcılarına: ödemelerin ve faturaların yapılması için gerekli olduğu kadar.',
-          'Hizmet sağlayıcılarımıza (veri işleyen sıfatıyla): Cloudflare, Inc. ve bağlı şirketleri (barındırma, veri tabanı, dosya depolama, e-posta gönderimi). Veriler Avrupa Birliği yetki alanındaki veri merkezlerinde saklanır.',
+          'Hizmet sağlayıcılarımıza (veri işleyen sıfatıyla): Cloudflare, Inc. ve bağlı şirketleri (barındırma, veri tabanı, dosya depolama, e-posta gönderimi, davet isteği formunda Turnstile ile otomatik istek denetimi). Veriler Avrupa Birliği yetki alanındaki veri merkezlerinde saklanır.',
           '2earl’ün kimlik hizmetine (login.2earl.com): girişin yapılabilmesi için.',
         ],
         p: [

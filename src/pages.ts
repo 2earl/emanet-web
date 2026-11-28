@@ -11,6 +11,16 @@ const TRUST_ICONS: IconName[] = ['privacy', 'agents', 'lock'];
  * the text that counts.
  */
 
+/** Text without markup, for a meta description: tags removed until none are left, then no angle brackets at all. */
+export function plainText(html: string): string {
+  let text = html;
+  for (let previous = ''; previous !== text;) {
+    previous = text;
+    text = text.replace(/<[^>]*>/g, '');
+  }
+  return text.replace(/[<>]/g, '');
+}
+
 export function esc(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -564,7 +574,7 @@ export function legal(page: LegalPage, company: Company): string {
   return layout(
     {
       title: `${page.title} · Emanet`,
-      description: page.lede.replace(/<[^>]+>/g, '').slice(0, 160),
+      description: plainText(page.lede).slice(0, 160),
       path: page.path,
       lang: 'tr',
     },

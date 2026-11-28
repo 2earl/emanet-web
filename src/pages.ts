@@ -14,7 +14,7 @@ const TRUST_ICONS: IconName[] = ['privacy', 'agents', 'lock'];
 /** Text without markup, for a meta description: tags removed until none are left, then no angle brackets at all. */
 export function plainText(html: string): string {
   let text = html;
-  for (let previous = ''; previous !== text; ) {
+  for (let previous = ''; previous !== text;) {
     previous = text;
     text = text.replace(/<[^>]*>/g, '');
   }

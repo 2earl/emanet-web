@@ -78,6 +78,12 @@ export function privacy(c: Company): LegalPage {
               'Veri sorumlusu alacaklı kurumdur; Emanet onun talimatıyla işler (KVKK m. 12)',
             ],
             [
+              'Davet isteyenler (kurumu henüz Emanet’te olmayanlar)',
+              'Ad soyad, iş e-postası, isteğe bağlı olarak telefon ve unvan, kurumun adı ve türü, tahmini araç sayısı, yazdığınız mesaj, 2earl hesabının tekil kimliği, isteğin zamanı',
+              'Davet isteğini değerlendirmek ve yanıtlamak, kurumunuzu davet etmek',
+              '(c) sözleşmenin kurulmasıyla doğrudan ilgili olması; (f) meşru menfaat (kötüye kullanımın önlenmesi)',
+            ],
+            [
               'Bize yazanlar ve başvuranlar',
               'E-posta adresi, yazdıklarınız ve ekleri',
               'Sorunuzu yanıtlamak, talebinizi sonuçlandırmak',
@@ -116,6 +122,7 @@ export function privacy(c: Company): LegalPage {
         p: [
           'Verileri, işlendikleri amaç için gerekli olduğu süre ve ilgili mevzuattaki saklama süreleri boyunca (örneğin ticari defter ve belgeler için Türk Ticaret Kanunu m. 82 uyarınca 10 yıl, vergi kayıtları için Vergi Usul Kanunu m. 253 uyarınca 5 yıl) ve olası uyuşmazlıklar için zamanaşımı süreleri boyunca saklarız. Süre dolunca veriler Kişisel Verilerin Silinmesi, Yok Edilmesi veya Anonim Hale Getirilmesi Hakkında Yönetmelik uyarınca silinir, yok edilir veya anonim hale getirilir.',
           'Saha görevlisi verilerinin silinmesini Emanet Saha’daki “Verilerim” sayfasından isteyebilirsiniz. Talep karara bağlanana kadar geri alınabilir. Silinen veri hesabınızdan ve çalışma ekranlarımızdan kaldırılır; ancak olası uyuşmazlıklarda hakkımızı ispatlayabilmek (KVKK m. 5/2-e) ve denetim için, kimlik, ödeme ve işlem kayıtlarının bir kopyası şifrelenmiş ve erişimi kısıtlanmış bir arşivde varsayılan olarak 10 yıl saklanır, süre sonunda yok edilir. Arşivi yalnızca yetkili yöneticiler, yazılı gerekçe ve ikinci doğrulamayla açabilir; her açılış kayıt altına alınır. Ödeme ve muhasebe kayıtları, silme talebinde de vergi ve ticaret mevzuatı gereği saklanır (VUK m. 253, TTK m. 82).',
+          'Davet istekleri, ekibimiz isteği yanıtladıktan (davet ettikten veya reddettikten) varsayılan olarak bir yıl sonra silinir; yanıtlanmamış istek yanıtlanana kadar saklanır. 2earl hesabınızı sildiğinizde davet istekleriniz de silinir.',
           'Aranan araçlarla ilgili veriler, alacaklının talimatı ve aramızdaki sözleşme çerçevesinde; dosya kapandıktan sonra erişimi kısıtlanmış olarak saklanır ve sözleşme sona erdiğinde alacaklıya iade edilir veya silinir.',
         ],
       },

@@ -169,6 +169,7 @@ interface Front {
   companiesH: string;
   companies: string[];
   companiesCta: string;
+  companiesAsk: string;
   agentsH: string;
   agents: string[];
   agentsCta: string;
@@ -232,6 +233,7 @@ const FRONT: Record<Lang, Front> = {
       'Veriler AB’de, KVKK’ya ve bankaların destek hizmeti kurallarına uygun sözleşmeyle.',
     ],
     companiesCta: 'Emanet Kurumsal’a giriş yapın',
+    companiesAsk: 'Kurumunuz henüz Emanet’te değil mi? Davet isteyin',
     agentsH: 'Saha görevlileri',
     agents: [
       'Kendi saatinizde, kendi şehrinizde araç arayın.',
@@ -341,6 +343,7 @@ const FRONT: Record<Lang, Front> = {
       'Data in the EU, under an agreement written for KVKK and banks’ outsourcing rules.',
     ],
     companiesCta: 'Sign in to Emanet Kurumsal',
+    companiesAsk: 'Not on Emanet yet? Ask for an invitation',
     agentsH: 'Field agents',
     agents: [
       'Look for vehicles in your own city, on your own time.',
@@ -453,6 +456,7 @@ export function front(lang: Lang, company: Company): string {
     <h2>${f.companiesH}</h2>
     <ul>${f.companies.map((x) => `<li>${x}</li>`).join('')}</ul>
     <p><a class="button" href="${KURUMSAL}">${f.companiesCta}</a></p>
+    <p><a href="${KURUMSAL}/request">${f.companiesAsk}</a></p>
   </div>
   <div>
     <span class="aud-icon">${icon('agents')}</span>

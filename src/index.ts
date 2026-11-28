@@ -82,8 +82,16 @@ export function createApp() {
     app.get(from, (c) => c.redirect(to, 301));
   }
 
+  // One sign-in for everyone: Emanet Kurumsal signs the person in with 2earl and sends them to
+  // the app their account has a place in (Merkez, Kurumsal or Saha).
+  for (const path of ['/giris', '/login', '/en/login']) {
+    app.get(path, (c) => c.redirect('https://kurumsal.emanet.dev/giris', 302));
+  }
+
   app.get('/robots.txt', (c) =>
-    c.text('User-agent: *\nAllow: /\n\nSitemap: https://emanet.dev/sitemap.xml\n'),
+    c.text(
+      'User-agent: *\nAllow: /\nDisallow: /giris\nDisallow: /login\n\nSitemap: https://emanet.dev/sitemap.xml\n',
+    ),
   );
   app.get('/sitemap.xml', (c) => {
     const pages = [

@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { CONTACT, company } from './company';
 import { APPLICATION_FORM, application, cookies, imprint, privacy, terms } from './legal';
-import { escaped, front, legal, notFound } from './pages';
+import { escaped, front, legal, notFound, signinPage } from './pages';
 
 /**
  * emanet.dev: Emanet's public site. The front page for companies and field agents, and the
@@ -82,15 +82,14 @@ export function createApp() {
     app.get(from, (c) => c.redirect(to, 301));
   }
 
-  // One sign-in for everyone: Emanet Kurumsal signs the person in with 2earl and sends them to
-  // the app their account has a place in (Merkez, Kurumsal or Saha).
-  for (const path of ['/giris', '/login', '/en/login']) {
-    app.get(path, (c) => c.redirect('https://kurumsal.emanet.dev/giris', 302));
-  }
+  // Giriş: the person chooses Emanet Kurumsal or Emanet Saha (staff use Merkez's own address).
+  app.get('/giris', async (c) => c.html(signinPage('tr', (await details(c.env)).raw)));
+  app.get('/login', (c) => c.redirect('/giris', 301));
+  app.get('/en/login', async (c) => c.html(signinPage('en', (await details(c.env)).raw)));
 
   app.get('/robots.txt', (c) =>
     c.text(
-      'User-agent: *\nAllow: /\nDisallow: /giris\nDisallow: /login\n\nSitemap: https://emanet.dev/sitemap.xml\n',
+      'User-agent: *\nAllow: /\nDisallow: /giris\nDisallow: /login\nDisallow: /en/login\n\nSitemap: https://emanet.dev/sitemap.xml\n',
     ),
   );
   app.get('/sitemap.xml', (c) => {

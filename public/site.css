@@ -1392,7 +1392,7 @@ a.brand {
     margin-left: 0;
   }
 
-  .top .signin {
+  .top .signin-menu {
     margin-left: auto;
   }
 }
@@ -1400,4 +1400,94 @@ a.brand {
 p.small {
   font-size: 0.9rem;
   color: var(--muted);
+}
+
+/* ---- Giriş: choose Emanet Kurumsal or Emanet Saha (a details menu: no script on this site) ---- */
+.signin-menu {
+  position: relative;
+}
+
+.signin-menu > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.signin-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.signin-menu > summary::after {
+  content: '';
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  margin-left: 0.55rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-0.15rem) rotate(45deg);
+}
+
+.signin-menu[open] > summary::after {
+  transform: translateY(0.1rem) rotate(-135deg);
+}
+
+.signin-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  z-index: 10;
+  display: grid;
+  gap: 0.5rem;
+  width: min(22rem, calc(100vw - 2rem));
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.signin-ask {
+  margin: 0;
+  font-weight: 650;
+}
+
+.signin-panel .small {
+  margin: 0.25rem 0 0;
+}
+
+.signin-choice {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.signin-choice strong::after {
+  content: ' →';
+  color: var(--link);
+}
+
+.signin-choice span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.signin-choice:hover,
+.signin-choice:focus-visible {
+  border-color: var(--link);
+  background: var(--brand-tint);
+}
+
+.signin-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.signin-choices .signin-choice {
+  padding: 1.1rem 1.2rem;
 }

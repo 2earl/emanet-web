@@ -108,6 +108,49 @@ interface Meta {
   jsonLd?: Record<string, unknown>[];
 }
 
+const KURUMSAL_SIGNIN = 'https://kurumsal.emanet.dev/signin';
+const SAHA_SIGNIN = 'https://saha.emanet.dev/signin';
+
+/** The two places to sign in to, each saying who it is for. Staff use Merkez's own address. */
+function signinChoices(t: boolean): string {
+  return `<a class="signin-choice" href="${KURUMSAL_SIGNIN}"><strong>Emanet Kurumsal</strong><span>${t ? 'Bankalar ve varlık yönetim şirketlerinin ekipleri' : 'Teams of banks and asset management companies'}</span></a>
+      <a class="signin-choice" href="${SAHA_SIGNIN}"><strong>Emanet Saha</strong><span>${t ? 'Saha görevlileri; başvuru da buradan' : 'Field agents; apply here too'}</span></a>`;
+}
+
+/** Giriş in the header: a menu without script (details), with the two apps. */
+function signinMenu(t: boolean): string {
+  return `<details class="signin-menu">
+    <summary class="button ghost signin">${t ? 'Giriş' : 'Sign in'}</summary>
+    <div class="signin-panel">
+      <p class="signin-ask">${t ? 'Nereye giriş yapacaksınız?' : 'Where are you signing in?'}</p>
+      ${signinChoices(t)}
+      <p class="small">${t ? 'İkisinde de 2earl hesabınızla girersiniz.' : 'Both use your 2earl account.'}</p>
+    </div>
+  </details>`;
+}
+
+/** /giris: the same choice as a page, for a bookmark or a link from elsewhere. */
+export function signinPage(lang: Lang, company: Company): string {
+  const t = lang === 'tr';
+  return layout(
+    {
+      title: t ? 'Giriş · Emanet' : 'Sign in · Emanet',
+      description: t
+        ? 'Emanet Kurumsal’a ya da Emanet Saha’ya 2earl hesabınızla girin.'
+        : 'Sign in to Emanet Kurumsal or Emanet Saha with your 2earl account.',
+      path: t ? '/giris' : '/en/login',
+      lang,
+      alternate: t ? { lang: 'en', path: '/en/login' } : { lang: 'tr', path: '/giris' },
+    },
+    `<article class="doc signin-page">
+      <h1>${t ? 'Nereye giriş yapacaksınız?' : 'Where are you signing in?'}</h1>
+      <div class="signin-choices">${signinChoices(t)}</div>
+      <p class="small">${t ? 'İkisinde de 2earl hesabınızla girersiniz. Kurumunuz Emanet’i henüz kullanmıyorsa' : 'Both use your 2earl account. If your company doesn’t use Emanet yet,'} <a href="https://kurumsal.emanet.dev/request">${t ? 'davet isteyin' : 'ask for an invitation'}</a>.</p>
+    </article>`,
+    company,
+  );
+}
+
 function layout(meta: Meta, body: string, company: Company): string {
   const t = meta.lang === 'tr';
   const url = `https://emanet.dev${meta.path}`;
@@ -143,7 +186,7 @@ ${(meta.jsonLd ?? []).map((item) => `<script type="application/ld+json">${jsonLd
     <a href="${home}#contact">${t ? 'İletişim' : 'Contact'}</a>
     ${alt ? `<a href="${alt.path}" hreflang="${alt.lang}" lang="${alt.lang}">${alt.lang === 'en' ? 'English' : 'Türkçe'}</a>` : ''}
   </nav>
-  <a class="button ghost signin" href="/giris"${t ? '' : ' hreflang="en"'}>${t ? 'Giriş' : 'Sign in'}</a>
+  ${signinMenu(t)}
 </header>
 <main id="main">
 ${body}
@@ -249,7 +292,7 @@ const FRONT: Record<Lang, Front> = {
     ],
     companiesCta: 'Davet isteyin',
     companiesAsk:
-      'Emanet’e davetle girilir. Kurumunuz zaten kullanıyorsa sağ üstteki Giriş ile 2earl hesabınızla girin.',
+      'Emanet’e davetle girilir. Kurumunuz zaten kullanıyorsa sağ üstteki Giriş’ten Emanet Kurumsal’ı seçip 2earl hesabınızla girin.',
     agentsH: 'Saha görevlileri',
     agents: [
       'Kendi saatinizde, kendi şehrinizde araç arayın.',
@@ -300,7 +343,7 @@ const FRONT: Record<Lang, Front> = {
       ],
       [
         'Nasıl giriş yapılır?',
-        'Sağ üstteki Giriş ile, 2earl hesabınızla. Hesabınız kurumunuzun ekibindeyse Emanet Kurumsal’a, saha görevlisiyseniz Emanet Saha’ya gidersiniz; ikisi birden varsa siz seçersiniz.',
+        'Sağ üstteki Giriş’ten, 2earl hesabınızla: kurumların ekipleri Emanet Kurumsal’ı, saha görevlileri Emanet Saha’yı seçer.',
       ],
       [
         'Aracı kim yakalıyor?',
@@ -369,7 +412,7 @@ const FRONT: Record<Lang, Front> = {
     ],
     companiesCta: 'Ask for an invitation',
     companiesAsk:
-      'Emanet is by invitation. If your company already uses it, sign in with your 2earl account from Sign in at the top.',
+      'Emanet is by invitation. If your company already uses it, choose Emanet Kurumsal under Sign in at the top and use your 2earl account.',
     agentsH: 'Field agents',
     agents: [
       'Look for vehicles in your own city, on your own time.',
@@ -420,7 +463,7 @@ const FRONT: Record<Lang, Front> = {
       ],
       [
         'How do we sign in?',
-        'With Sign in at the top, using your 2earl account. If your account is on your company’s team you go to Emanet Kurumsal; if you are a field agent, to Emanet Saha; if both, you choose.',
+        'From Sign in at the top, with your 2earl account: company teams choose Emanet Kurumsal, field agents choose Emanet Saha.',
       ],
       [
         'Who seizes the vehicle?',

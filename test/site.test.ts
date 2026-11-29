@@ -29,10 +29,12 @@ describe('emanet.dev', () => {
     expect(html).toContain('iletisim@emanet.dev');
     const en = await (await get('/en')).text();
     expect(en).toContain('<html lang="en">');
-    // One sign-in for everyone, in the header; the rest of the page asks for an invitation.
-    expect(html.match(/href="\/giris"/g)).toHaveLength(1);
-    expect(html).toContain('>Giriş</a>');
-    expect(en).toContain('>Sign in</a>');
+    // Giriş in the header asks where: Kurumsal or Saha, never Merkez.
+    expect(html).toContain('<summary class="button ghost signin">Giriş</summary>');
+    expect(en).toContain('<summary class="button ghost signin">Sign in</summary>');
+    expect(html).toContain('href="https://kurumsal.emanet.dev/signin"');
+    expect(html).toContain('href="https://saha.emanet.dev/signin"');
+    expect(html).not.toContain('merkez.emanet.dev');
     expect(html).not.toContain('Kurumlar için giriş');
     expect(html).toContain('href="https://kurumsal.emanet.dev/request"');
     // A new company has a way in, and existing users are sent to support inside the apps.
@@ -42,13 +44,20 @@ describe('emanet.dev', () => {
     expect(en).toContain('under Support in Emanet Kurumsal or Help in Emanet Saha');
   });
 
-  it('sends Giriş to the one sign-in that lands by role, and keeps it out of search', async () => {
-    for (const path of ['/giris', '/login', '/en/login']) {
-      const response = await get(path);
-      expect(response.status).toBe(302);
-      expect(response.headers.get('Location')).toBe('https://kurumsal.emanet.dev/giris');
-    }
-    expect(await (await get('/robots.txt')).text()).toContain('Disallow: /giris');
+  it('offers the same choice as a page, and keeps it out of search', async () => {
+    const tr = await (await get('/giris')).text();
+    expect(tr).toContain('Nereye giriş yapacaksınız?');
+    expect(tr).toContain('class="signin-choices"');
+    expect(tr).not.toContain('merkez.emanet.dev');
+    const en = await (await get('/en/login')).text();
+    expect(en).toContain('Where are you signing in?');
+    expect(en).toContain('href="https://saha.emanet.dev/signin"');
+    const old = await get('/login');
+    expect(old.status).toBe(301);
+    expect(old.headers.get('Location')).toBe('/giris');
+    const robots = await (await get('/robots.txt')).text();
+    expect(robots).toContain('Disallow: /giris');
+    expect(robots).toContain('Disallow: /en/login');
   });
 
   it('sets no cookie, runs no script and is safe to frame nowhere', async () => {

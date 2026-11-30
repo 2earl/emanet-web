@@ -16,6 +16,7 @@ export interface Company {
 
 interface PublicApi {
   company(): Promise<{ ok: true; value: Company | null } | { ok: false; error: string }>;
+  status(): Promise<{ ok: true; value: { preview: boolean } } | { ok: false; error: string }>;
 }
 
 export const CONTACT = 'iletisim@emanet.dev';
@@ -39,4 +40,18 @@ export async function company(env: Env): Promise<{ company: Company; known: bool
     console.error('company details unavailable', error instanceof Error ? error.name : 'unknown');
   }
   return { company: PENDING, known: false };
+}
+
+/**
+ * Whether Emanet is still a preview (emanet-core docs/DESIGN.md §23): not yet cleared to serve
+ * anyone. When the core can't say, the site says preview: it never claims more than is true.
+ */
+export async function preview(env: Env): Promise<boolean> {
+  try {
+    const result = await (env.CORE as unknown as PublicApi).status();
+    if (result.ok) return result.value.preview;
+  } catch (error) {
+    console.error('service status unavailable', error instanceof Error ? error.name : 'unknown');
+  }
+  return true;
 }

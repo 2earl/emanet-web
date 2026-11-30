@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { CONTACT, company } from './company';
+import { CONTACT, company, preview } from './company';
 import { APPLICATION_FORM, application, cookies, imprint, privacy, terms } from './legal';
 import { escaped, front, legal, notFound, signinPage } from './pages';
 
@@ -41,29 +41,38 @@ export function createApp() {
 
   // The company details change rarely; pages are cached for five minutes.
   const details = async (env: Env) => {
-    const { company: raw, known } = await company(env);
-    return { raw, safe: escaped(raw), known };
+    const [{ company: raw, known }, draft] = await Promise.all([company(env), preview(env)]);
+    return { raw, safe: escaped(raw), known, draft };
   };
 
-  app.get('/', async (c) => c.html(front('tr', (await details(c.env)).raw)));
-  app.get('/en', async (c) => c.html(front('en', (await details(c.env)).raw)));
+  app.get('/', async (c) => {
+    const d = await details(c.env);
+    return c.html(front('tr', d.raw, d.draft));
+  });
+  app.get('/en', async (c) => {
+    const d = await details(c.env);
+    return c.html(front('en', d.raw, d.draft));
+  });
 
   app.get('/gizlilik', async (c) => {
     const d = await details(c.env);
-    return c.html(legal(privacy(d.safe), d.raw));
+    return c.html(legal(privacy(d.safe), d.raw, d.draft));
   });
   app.get('/kullanim-sartlari', async (c) => {
     const d = await details(c.env);
-    return c.html(legal(terms(d.safe), d.raw));
+    return c.html(legal(terms(d.safe), d.raw, d.draft));
   });
-  app.get('/cerezler', async (c) => c.html(legal(cookies(), (await details(c.env)).raw)));
+  app.get('/cerezler', async (c) => {
+    const d = await details(c.env);
+    return c.html(legal(cookies(), d.raw, d.draft));
+  });
   app.get('/kvkk-basvuru', async (c) => {
     const d = await details(c.env);
-    return c.html(legal(application(d.safe), d.raw));
+    return c.html(legal(application(d.safe), d.raw, d.draft));
   });
   app.get('/kunye', async (c) => {
     const d = await details(c.env);
-    return c.html(legal(imprint(d.safe, d.known), d.raw));
+    return c.html(legal(imprint(d.safe, d.known), d.raw, d.draft));
   });
   app.get('/kvkk-basvuru-formu.txt', (c) =>
     c.body(APPLICATION_FORM, 200, {
@@ -83,9 +92,15 @@ export function createApp() {
   }
 
   // Giriş: the person chooses Emanet Kurumsal or Emanet Saha (staff use Merkez's own address).
-  app.get('/giris', async (c) => c.html(signinPage('tr', (await details(c.env)).raw)));
+  app.get('/giris', async (c) => {
+    const d = await details(c.env);
+    return c.html(signinPage('tr', d.raw, d.draft));
+  });
   app.get('/login', (c) => c.redirect('/giris', 301));
-  app.get('/en/login', async (c) => c.html(signinPage('en', (await details(c.env)).raw)));
+  app.get('/en/login', async (c) => {
+    const d = await details(c.env);
+    return c.html(signinPage('en', d.raw, d.draft));
+  });
 
   app.get('/robots.txt', (c) =>
     c.text(
@@ -124,7 +139,8 @@ export function createApp() {
   app.get('*', async (c) => {
     const asset = await c.env.ASSETS.fetch(c.req.raw);
     if (asset.status !== 404) return asset;
-    return c.html(notFound((await details(c.env)).raw), 404);
+    const d = await details(c.env);
+    return c.html(notFound(d.raw, d.draft), 404);
   });
 
   return app;

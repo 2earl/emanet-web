@@ -3,9 +3,14 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 const get = (path: string) =>
   exports.default.fetch(new Request(`https://emanet.dev${path}`, { redirect: 'manual' }));
-const core = () => env.CORE as unknown as { testSet(value: unknown): Promise<void> };
+const core = () =>
+  env.CORE as unknown as {
+    testSet(value: unknown): Promise<void>;
+    testPreview(value: boolean): Promise<void>;
+  };
 
 afterEach(async () => {
+  await core().testPreview(true);
   await core().testSet({
     name: '2earl Teknoloji A.Ş.',
     address: 'Maslak Mah. Büyükdere Cad. No: 255, Sarıyer, İstanbul',
@@ -109,6 +114,27 @@ describe('emanet.dev', () => {
       'şifrelenmiş ve erişimi kısıtlanmış',
     ]) {
       expect(privacy).toContain(words);
+    }
+  });
+
+  it('says on every page that Emanet is a preview, and marks the legal texts as drafts', async () => {
+    for (const path of ['/', '/en', '/gizlilik', '/kunye', '/giris', '/nowhere']) {
+      const html = await (await get(path)).text();
+      expect(html, path).toContain('class="preview"');
+    }
+    expect(await (await get('/')).text()).toContain('Emanet henüz hizmet vermiyor');
+    expect(await (await get('/en')).text()).toContain('does not provide its service yet');
+    const privacy = await (await get('/gizlilik')).text();
+    expect(privacy).toContain('<span class="draft">Taslak</span>');
+    expect(privacy).toContain('Bu metin taslaktır ve yürürlükte değildir');
+  });
+
+  it('drops the preview marks once Emanet is live', async () => {
+    await core().testPreview(false);
+    for (const path of ['/', '/gizlilik']) {
+      const html = await (await get(path)).text();
+      expect(html, path).not.toContain('class="preview"');
+      expect(html, path).not.toContain('class="draft"');
     }
   });
 

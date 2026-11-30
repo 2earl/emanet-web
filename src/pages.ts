@@ -130,7 +130,7 @@ function signinMenu(t: boolean): string {
 }
 
 /** /giris: the same choice as a page, for a bookmark or a link from elsewhere. */
-export function signinPage(lang: Lang, company: Company): string {
+export function signinPage(lang: Lang, company: Company, draft: boolean): string {
   const t = lang === 'tr';
   return layout(
     {
@@ -148,10 +148,20 @@ export function signinPage(lang: Lang, company: Company): string {
       <p class="small">${t ? 'İkisinde de 2earl hesabınızla girersiniz. Kurumunuz Emanet’i henüz kullanmıyorsa' : 'Both use your 2earl account. If your company doesn’t use Emanet yet,'} <a href="https://kurumsal.emanet.dev/request">${t ? 'davet isteyin' : 'ask for an invitation'}</a>.</p>
     </article>`,
     company,
+    draft,
   );
 }
 
-function layout(meta: Meta, body: string, company: Company): string {
+/** Shown on every page while Emanet is a preview (emanet-core docs/DESIGN.md §23). */
+function previewNote(t: boolean): string {
+  return `<aside class="preview" role="note"><div><strong>${t ? 'Ön izleme' : 'Preview'}</strong> ${
+    t
+      ? 'Emanet henüz hizmet vermiyor: işletecek şirketin kuruluşu ve sözleşmeler tamamlanmadı. Bu sitedeki metinler taslaktır; başvuru, kayıt ve sözleşme kabul edilmiyor.'
+      : 'Emanet does not provide its service yet: the company that will run it is still being set up and the agreements are not final. The texts on this site are drafts; no applications, sign-ups or agreements are accepted.'
+  } <a href="mailto:${CONTACT}">${CONTACT}</a></div></aside>`;
+}
+
+function layout(meta: Meta, body: string, company: Company, draft: boolean): string {
   const t = meta.lang === 'tr';
   const url = `https://emanet.dev${meta.path}`;
   const alt = meta.alternate;
@@ -188,6 +198,7 @@ ${(meta.jsonLd ?? []).map((item) => `<script type="application/ld+json">${jsonLd
   </nav>
   ${signinMenu(t)}
 </header>
+${draft ? previewNote(t) : ''}
 <main id="main">
 ${body}
 </main>
@@ -490,7 +501,7 @@ const FRONT: Record<Lang, Front> = {
   },
 };
 
-export function front(lang: Lang, company: Company): string {
+export function front(lang: Lang, company: Company, draft: boolean): string {
   const f = FRONT[lang];
   const body = `
 <section class="hero">
@@ -598,13 +609,14 @@ export function front(lang: Lang, company: Company): string {
     },
     body,
     company,
+    draft,
   );
 }
 
 // ---- Legal pages ----------------------------------------------------------------------------------
 
 /** A legal page. Its text is trusted HTML written in src/legal.ts, with company values escaped. */
-export function legal(page: LegalPage, company: Company): string {
+export function legal(page: LegalPage, company: Company, draft: boolean): string {
   const paragraphs = (list: string[] | undefined) =>
     (list ?? []).map((p) => `<p>${p}</p>`).join('');
   const table = (b: Block) => {
@@ -642,26 +654,29 @@ export function legal(page: LegalPage, company: Company): string {
       : '';
   return layout(
     {
-      title: `${page.title} · Emanet`,
+      title: `${page.title}${draft ? ' (taslak)' : ''} · Emanet`,
       description: plainText(page.lede).slice(0, 160),
       path: page.path,
       lang: 'tr',
     },
     `<article class="doc">
-      <h1>${page.title}</h1>
+      <h1>${page.title}${draft ? ' <span class="draft">Taslak</span>' : ''}</h1>
       <p class="lede">${page.lede}</p>
+      ${draft ? '<p class="draft-note">Bu metin taslaktır ve yürürlükte değildir. Emanet henüz hizmet vermiyor; hizmet başladığında hukuki incelemeden geçmiş son hâli yayımlanacaktır.</p>' : ''}
       <p class="updated">Son güncelleme: ${UPDATED}</p>
       ${toc}
       ${sections}
     </article>`,
     company,
+    draft,
   );
 }
 
-export function notFound(company: Company): string {
+export function notFound(company: Company, draft: boolean): string {
   return layout(
     { title: 'Sayfa bulunamadı · Emanet', description: 'Bu sayfa yok.', path: '/404', lang: 'tr' },
     `<article class="doc"><h1>Bu sayfa yok.</h1><p class="lede"><a href="/">Ana sayfaya dönün</a> ya da <a href="mailto:${CONTACT}">${CONTACT}</a> adresine yazın.</p></article>`,
     company,
+    draft,
   );
 }

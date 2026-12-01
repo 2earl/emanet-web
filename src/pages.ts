@@ -79,9 +79,17 @@ function frontData(lang: Lang, f: Front, company: Company): Record<string, unkno
       name: 'Emanet',
       ...legalName,
       url: 'https://emanet.dev/',
-      logo: 'https://emanet.dev/icon.svg',
+      logo: 'https://emanet.dev/icon-512.png',
       email: CONTACT,
       parentOrganization: { '@type': 'Organization', name: '2earl', url: 'https://2earl.com/' },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'Emanet',
+      url: 'https://emanet.dev/',
+      inLanguage: ['tr', 'en'],
+      publisher: { '@type': 'Organization', name: 'Emanet', url: 'https://emanet.dev/' },
     },
     {
       '@context': 'https://schema.org',
@@ -154,7 +162,7 @@ export function signinPage(lang: Lang, company: Company, draft: boolean): string
 
 /** Shown on every page while Emanet is a preview (emanet-core docs/DESIGN.md §23). */
 function previewNote(t: boolean): string {
-  return `<aside class="preview" role="note"><div><strong>${t ? 'Ön izleme' : 'Preview'}</strong> ${
+  return `<aside class="preview" role="note" data-nosnippet><div><strong>${t ? 'Ön izleme' : 'Preview'}</strong> ${
     t
       ? 'Emanet henüz hizmet vermiyor: işletecek şirketin kuruluşu ve sözleşmeler tamamlanmadı. Bu sitedeki metinler taslaktır; başvuru, kayıt ve sözleşme kabul edilmiyor.'
       : 'Emanet does not provide its service yet: the company that will run it is still being set up and the agreements are not final. The texts on this site are drafts; no applications, sign-ups or agreements are accepted.'
@@ -165,6 +173,10 @@ function layout(meta: Meta, body: string, company: Company, draft: boolean): str
   const t = meta.lang === 'tr';
   const url = `https://emanet.dev${meta.path}`;
   const alt = meta.alternate;
+  const image = `https://emanet.dev/og-${t ? 'tr' : 'en'}.png`;
+  const imageAlt = t
+    ? 'Emanet: yakalama şerhli aracınız, yediemine kadar'
+    : 'Emanet: your vehicle under a seizure order, all the way into custody';
   // Legal pages are in Turkish: their sections are on the Turkish front page.
   const home = t ? '/' : '/en';
   return `<!doctype html>
@@ -176,13 +188,29 @@ function layout(meta: Meta, body: string, company: Company, draft: boolean): str
 <meta name="description" content="${esc(meta.description)}">
 <link rel="canonical" href="${url}">
 ${alt ? `<link rel="alternate" hreflang="${meta.lang}" href="${url}"><link rel="alternate" hreflang="${alt.lang}" href="https://emanet.dev${alt.path}">` : ''}
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+${alt ? `<link rel="alternate" hreflang="x-default" href="https://emanet.dev/">` : ''}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Emanet">
 <meta property="og:title" content="${esc(meta.title)}">
 <meta property="og:description" content="${esc(meta.description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:locale" content="${t ? 'tr_TR' : 'en_GB'}">
+${alt ? `<meta property="og:locale:alternate" content="${t ? 'en_GB' : 'tr_TR'}">` : ''}
+<meta property="og:image" content="${image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(imageAlt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(meta.title)}">
+<meta name="twitter:description" content="${esc(meta.description)}">
+<meta name="twitter:image" content="${image}">
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="/site.css">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${(meta.jsonLd ?? []).map((item) => `<script type="application/ld+json">${jsonLd(item)}</script>`).join('\n')}
 </head>
 <body>

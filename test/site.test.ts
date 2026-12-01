@@ -23,6 +23,23 @@ afterEach(async () => {
 });
 
 describe('emanet.dev', () => {
+  it('gives the front page what search engines and link previews need', async () => {
+    const html = await (await get('/')).text();
+    expect(html).toContain('<link rel="canonical" href="https://emanet.dev/">');
+    expect(html).toContain('hreflang="x-default" href="https://emanet.dev/"');
+    expect(html).toContain('<meta property="og:image" content="https://emanet.dev/og-tr.png">');
+    expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
+    expect(html).toContain('<meta name="robots" content="index, follow');
+    expect(html).toContain('"@type":"WebSite"');
+    expect(html).toContain('<link rel="apple-touch-icon"');
+    const en = await (await get('/en')).text();
+    expect(en).toContain('content="https://emanet.dev/og-en.png"');
+    expect((await get('/og-tr.png')).headers.get('Content-Type')).toBe('image/png');
+    expect((await get('/favicon.ico')).status).toBe(200);
+    const map = await (await get('/sitemap.xml')).text();
+    expect(map).toContain('hreflang="en" href="https://emanet.dev/en"');
+  });
+
   it('serves the front page in Turkish, and in English at /en', async () => {
     const tr = await get('/');
     expect(tr.status).toBe(200);
@@ -84,9 +101,9 @@ describe('emanet.dev', () => {
     const blocks = [
       ...html.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g),
     ].map((m) => JSON.parse(m[1] ?? '{}') as Record<string, unknown>);
-    expect(blocks.map((b) => b['@type'])).toEqual(['Organization', 'FAQPage']);
+    expect(blocks.map((b) => b['@type'])).toEqual(['Organization', 'WebSite', 'FAQPage']);
     expect(blocks[0]).toMatchObject({ name: 'Emanet', legalName: '2earl Teknoloji A.Ş.' });
-    const faq = blocks[1]?.mainEntity as { name: string; acceptedAnswer: { text: string } }[];
+    const faq = blocks[2]?.mainEntity as { name: string; acceptedAnswer: { text: string } }[];
     expect(faq.length).toBeGreaterThan(3);
     expect(html).toContain(faq[0]?.name ?? 'missing');
     await core().testSet(null);

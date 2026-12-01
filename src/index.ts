@@ -118,8 +118,17 @@ export function createApp() {
       '/kunye',
     ];
     return c.body(
-      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages
-        .map((p) => `<url><loc>https://emanet.dev${p}</loc></url>`)
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${pages
+        .map((p) => {
+          // The Turkish and English front pages point at each other.
+          const pair = p === '/' || p === '/en';
+          const link = (lang: string, path: string) =>
+            `<xhtml:link rel="alternate" hreflang="${lang}" href="https://emanet.dev${path}"/>`;
+          const alternates = pair
+            ? link('tr', '/') + link('en', '/en') + link('x-default', '/')
+            : '';
+          return `<url><loc>https://emanet.dev${p}</loc>${alternates}</url>`;
+        })
         .join('')}</urlset>\n`,
       200,
       { 'Content-Type': 'application/xml; charset=utf-8' },

@@ -1512,9 +1512,10 @@ p.small {
   vertical-align: middle;
   margin-inline-start: 0.5rem;
   padding: 0.1rem 0.5rem;
-  border: 1px solid var(--action);
+  border: 1px solid var(--link);
   border-radius: 0.25rem;
-  color: var(--action);
+  background: var(--brand-tint);
+  color: var(--link);
   font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -1523,4 +1524,70 @@ p.small {
   padding: 0.75rem 1rem;
   border-inline-start: 4px solid var(--action);
   background: var(--ground);
+}
+
+/* Theme v1 contrast & interaction fixes */
+.button {
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.08s ease;
+}
+
+.button:hover {
+  background: var(--action-hover);
+  border-color: var(--action-hover);
+  color: var(--action-fg);
+  filter: none;
+}
+
+.button.ghost {
+  background: transparent;
+  color: var(--fg);
+  border-color: var(--border-strong);
+}
+
+.button.ghost:hover {
+  background: var(--surface-2);
+  border-color: var(--fg);
+  color: var(--fg);
+  filter: none;
+}
+
+.how-icon {
+  background: var(--action);
+  color: var(--action-fg);
+}
+
+.signin-choice,
+.trust > div,
+.how li,
+.faq details {
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.signin-choice:hover {
+  border-color: var(--link);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--fg) 6%, transparent);
+}
+
+.faq summary {
+  cursor: pointer;
+}
+
+.faq details[open] {
+  border-color: var(--border-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .signin-choice,
+  .trust > div,
+  .how li,
+  .faq details {
+    transition: none;
+  }
 }

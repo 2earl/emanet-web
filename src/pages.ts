@@ -189,7 +189,7 @@ function layout(meta: Meta, body: string, company: Company, draft: boolean): str
 <link rel="canonical" href="${url}">
 ${alt ? `<link rel="alternate" hreflang="${meta.lang}" href="${url}"><link rel="alternate" hreflang="${alt.lang}" href="https://emanet.dev${alt.path}">` : ''}
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-${alt ? `<link rel="alternate" hreflang="x-default" href="https://emanet.dev/">` : ''}
+${alt ? `<link rel="alternate" hreflang="x-default" href="https://emanet.dev${t ? meta.path : alt.path}">` : ''}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Emanet">
 <meta property="og:title" content="${esc(meta.title)}">
@@ -205,7 +205,8 @@ ${alt ? `<meta property="og:locale:alternate" content="${t ? 'en_GB' : 'tr_TR'}"
 <meta name="twitter:title" content="${esc(meta.title)}">
 <meta name="twitter:description" content="${esc(meta.description)}">
 <meta name="twitter:image" content="${image}">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141315">
 <link rel="stylesheet" href="/site.css">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="any">

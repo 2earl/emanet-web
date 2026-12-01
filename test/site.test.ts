@@ -198,4 +198,13 @@ describe('emanet.dev', () => {
     expect((await get('/privacy')).headers.get('Location')).toBe('/gizlilik');
     expect((await get('/nope')).status).toBe(404);
   });
+
+  it('points x-default to the Turkish counterpart of each bilingual page and declares light/dark theme-color', async () => {
+    const giris = await (await get('/giris')).text();
+    const login = await (await get('/en/login')).text();
+    expect(giris).toContain('hreflang="x-default" href="https://emanet.dev/giris"');
+    expect(login).toContain('hreflang="x-default" href="https://emanet.dev/giris"');
+    expect(giris).toContain('name="theme-color" media="(prefers-color-scheme: light)"');
+    expect(giris).toContain('name="theme-color" media="(prefers-color-scheme: dark)"');
+  });
 });

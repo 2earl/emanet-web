@@ -205,8 +205,9 @@ ${alt ? `<meta property="og:locale:alternate" content="${t ? 'en_GB' : 'tr_TR'}"
 <meta name="twitter:title" content="${esc(meta.title)}">
 <meta name="twitter:description" content="${esc(meta.description)}">
 <meta name="twitter:image" content="${image}">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f7f8">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141315">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0e11">
 <link rel="stylesheet" href="/site.css">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="any">
@@ -661,7 +662,7 @@ export function legal(page: LegalPage, company: Company, draft: boolean): string
           `<tr>${r.map((cell, i) => (i === 0 ? `<th scope="row">${cell}</th>` : `<td>${cell}</td>`)).join('')}</tr>`,
       )
       .join('');
-    return `<div class="table"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    return `<div class="table" tabindex="0" role="region"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
   };
   // A section with a table: the table, then its notes. Otherwise paragraphs, then the list.
   const sections = page.blocks

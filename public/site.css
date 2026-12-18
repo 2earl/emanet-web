@@ -1591,3 +1591,413 @@ p.small {
     transition: none;
   }
 }
+
+/* ==================================================================================================
+ * 2earl Precision UI 2026 — Linear/Stripe-inspired clarity, obsidian dark mode, tactile surfaces
+ * ================================================================================================ */
+
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f0f1f4;
+  --fg: #111318;
+  --muted: #5b616e;
+  --rule: #e4e6eb;
+  --border: #e4e6eb;
+  --border-strong: #c9cdd6;
+  --field: #8e94a0;
+  --shadow: 0 1px 2px rgb(16 18 24 / 4%);
+  --shadow-card: 0 1px 2px rgb(16 18 24 / 5%), 0 16px 36px -18px rgb(16 18 24 / 16%);
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --band: 0.25rem;
+  --scrollbar-track: var(--bg);
+  --scrollbar-thumb: #c4c9d4;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d0e11;
+    --surface: #15171c;
+    --surface-2: #1d2026;
+    --fg: #f3f4f6;
+    --muted: #989ea8;
+    --rule: #282b33;
+    --border: #282b33;
+    --border-strong: #3c404b;
+    --field: #6a707d;
+    --brand-tint: #2b1d17;
+    --shadow: none;
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 45%), 0 22px 48px -20px rgb(0 0 0 / 75%);
+    --scrollbar-track: #0d0e11;
+    --scrollbar-thumb: #393e4a;
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+    border: 2px solid var(--scrollbar-track);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  letter-spacing: -0.025em;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+time,
+td.num,
+th.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sticky frosted top header */
+header.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  max-width: none;
+  padding: 0.8rem
+    max(clamp(1rem, 4vw, 2.5rem), calc((100vw - var(--measure)) / 2 + clamp(1rem, 4vw, 2.5rem)));
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  border-bottom: 1px solid var(--rule);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+
+.top nav {
+  gap: 0.25rem;
+}
+
+.top nav a {
+  padding: 0.42rem 0.72rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 0.14s ease,
+    color 0.14s ease;
+}
+
+.top nav a:hover {
+  background: var(--surface-2);
+  color: var(--fg);
+  text-decoration: none;
+}
+
+/* Animated sign-in dropdown */
+.signin-panel {
+  border-radius: 1rem;
+  box-shadow: var(--shadow-card);
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signin-menu[open] .signin-panel {
+    transition:
+      opacity 0.16s ease,
+      transform 0.16s ease;
+  }
+
+  @starting-style {
+    .signin-menu[open] .signin-panel {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+}
+
+/* Tactile buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: 0.65rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%);
+}
+
+.button:active {
+  transform: scale(0.985);
+}
+
+.button.ghost {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow);
+}
+
+.button.ghost:hover {
+  background: var(--surface-2);
+  border-color: var(--fg);
+}
+
+/* Hero with subtle warm ambient glow & signature case card */
+.hero {
+  position: relative;
+  padding: clamp(2.5rem, 6vw, 4.75rem) 0 clamp(2.75rem, 6vw, 4.5rem);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: -2rem -3rem auto;
+  height: 22rem;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse 60% 55% at 72% 28%,
+    color-mix(in srgb, var(--vermilion) 11%, transparent),
+    transparent 72%
+  );
+}
+
+.hero h1 {
+  font-size: clamp(2.35rem, 5vw, 3.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.032em;
+}
+
+.hero .lede {
+  font-size: 1.125rem;
+  line-height: 1.62;
+  color: var(--muted);
+}
+
+.case {
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+  .case,
+  .trust > div,
+  .how li,
+  .audiences > div,
+  .rules,
+  .signin-panel {
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 5%),
+      var(--shadow-card);
+  }
+}
+
+.plate {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 65%),
+    0 2px 5px rgb(0 0 0 / 16%);
+}
+
+/* Trust strip, How-it-works bento cards & Audiences */
+.trust > div,
+.how li,
+.audiences > div {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trust > div,
+  .how li,
+  .audiences > div,
+  .signin-choice {
+    transition:
+      transform 0.16s ease,
+      border-color 0.16s ease,
+      box-shadow 0.16s ease,
+      background-color 0.16s ease;
+  }
+
+  .trust > div:hover,
+  .how li:hover,
+  .audiences > div:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-card);
+  }
+}
+
+.how-icon {
+  box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--vermilion) 50%, transparent);
+}
+
+/* Developer API showcase block */
+.dev pre {
+  color-scheme: dark;
+  background: #111318;
+  color: #e6e8ee;
+  border: 1px solid #282b33;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  overscroll-behavior-x: contain;
+}
+
+/* Rules card */
+.rules {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+/* Modern FAQ accordion */
+.faq details {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 0;
+  margin-bottom: 0.65rem;
+  box-shadow: var(--shadow);
+}
+
+.faq details:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.faq details[open] {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.2rem;
+  list-style: none;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: '+';
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1;
+  transition:
+    transform 0.16s ease,
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+  background: var(--brand-tint);
+  color: var(--link);
+}
+
+.faq details p {
+  margin: 0;
+  padding: 0 1.2rem 1.1rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Preview banner & Legal documents */
+.preview {
+  background: color-mix(in srgb, var(--brand-tint) 45%, var(--surface));
+  border-block: 1px solid var(--rule);
+}
+
+.doc .toc {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: 1rem 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.doc .table {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.doc .table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface-2);
+}
+
+/* Footer */
+footer.foot {
+  margin-top: 3rem;
+  border-top: 1px solid var(--rule);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top nav a,
+  .faq summary::after,
+  .button {
+    transition: none;
+  }
+
+  .button:active {
+    transform: none;
+  }
+}

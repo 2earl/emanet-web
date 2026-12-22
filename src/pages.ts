@@ -81,7 +81,6 @@ function frontData(lang: Lang, f: Front, company: Company): Record<string, unkno
       url: 'https://emanet.dev/',
       logo: 'https://emanet.dev/icon-512.png',
       email: CONTACT,
-      parentOrganization: { '@type': 'Organization', name: '2earl', url: 'https://2earl.com/' },
     },
     {
       '@context': 'https://schema.org',
@@ -174,7 +173,7 @@ function signinMenu(t: boolean): string {
     <div class="signin-panel">
       <p class="signin-ask">${t ? 'Nereye giriş yapacaksınız?' : 'Where are you signing in?'}</p>
       ${signinChoices(t)}
-      <p class="small">${t ? 'İkisinde de 2earl hesabınızla girersiniz.' : 'Both use your 2earl account.'}</p>
+      <p class="small">${t ? 'İkisine de aynı hesapla girersiniz.' : 'You sign in to both with the same account.'}</p>
     </div>
   </details>`;
 }
@@ -186,20 +185,20 @@ export function signinPage(lang: Lang, company: Company, draft: boolean): string
     {
       title: t ? 'Giriş · Emanet' : 'Sign in · Emanet',
       description: t
-        ? 'Emanet Kurumsal’a ya da Emanet Saha’ya 2earl hesabınızla girin.'
-        : 'Sign in to Emanet Kurumsal or Emanet Saha with your 2earl account.',
+        ? 'Emanet Kurumsal’a ya da Emanet Saha’ya hesabınızla girin.'
+        : 'Sign in to Emanet Kurumsal or Emanet Saha with your account.',
       path: t ? '/giris' : '/en/login',
       lang,
       alternate: t ? { lang: 'en', path: '/en/login' } : { lang: 'tr', path: '/giris' },
       noindex: true,
     },
     `<article class="doc signin-page">
-      <p class="eyebrow">${icon('lock')}<span>${t ? '2earl kimlik doğrulaması' : '2earl single sign-on'}</span></p>
+      <p class="eyebrow">${icon('lock')}<span>${t ? 'Güvenli giriş' : 'Secure sign-in'}</span></p>
       <h1>${t ? 'Nereye giriş yapacaksınız?' : 'Where are you signing in?'}</h1>
       <p class="lede">${t ? 'Rolünüze göre devam edeceğiniz uygulamayı seçin.' : 'Choose the application that matches your role.'}</p>
       <div class="signin-choices">${signinChoices(t)}</div>
       <div class="signin-foot">
-        <p class="small">${t ? 'İkisinde de 2earl hesabınızla girersiniz. Kurumunuz Emanet’i henüz kullanmıyorsa' : 'Both use your 2earl account. If your company doesn’t use Emanet yet,'} <a href="${KURUMSAL}/request">${t ? 'davet isteyin' : 'ask for an invitation'}</a>.</p>
+        <p class="small">${t ? 'İkisine de aynı hesapla girersiniz. Kurumunuz Emanet’i henüz kullanmıyorsa' : 'You sign in to both with the same account. If your company doesn’t use Emanet yet,'} <a href="${KURUMSAL}/request">${t ? 'davet isteyin' : 'ask for an invitation'}</a>.</p>
       </div>
     </article>`,
     company,
@@ -290,7 +289,7 @@ ${body}
 <footer class="foot">
   <div class="foot-brand">
     <p class="brand small">${MARK}<span>Emanet</span></p>
-    <p>${t ? 'Emanet, 2earl’ün bir hizmetidir. Kamu kurumu değildir; icra işlemi yapmaz.' : 'Emanet is a 2earl service. It is not a public authority and takes no enforcement action.'}</p>
+    <p>${t ? 'Emanet özel bir hizmettir. Kamu kurumu değildir; icra işlemi yapmaz.' : 'Emanet is a private service. It is not a public authority and takes no enforcement action.'}</p>
     <p>${esc(company.name)} · <a href="mailto:${CONTACT}">${CONTACT}</a></p>
   </div>
   <nav aria-label="${t ? 'Yasal' : 'Legal'}">
@@ -391,13 +390,13 @@ const FRONT: Record<Lang, Front> = {
     companies: [
       'Teslim olmayan araç için ücret yok; ücret aracı eklediğiniz anda sabitlenir.',
       'Form, CSV, API ve webhook; her dosyanın zaman çizelgesi ve teslim belgeleri.',
-      'Ekibiniz 2earl hesaplarıyla, iki adımlı doğrulamayla ve rollerle girer.',
+      'Ekibiniz kendi hesaplarıyla, iki adımlı doğrulamayla ve rollerle girer.',
       'Veriler AB’de, KVKK’ya ve bankaların destek hizmeti kurallarına uygun sözleşmeyle.',
     ],
     companiesCta: 'Davet isteyin',
     companiesSignin: 'Kurumsal girişi',
     companiesAsk:
-      'Emanet’e davetle girilir. Kurumunuz zaten kullanıyorsa sağ üstteki Giriş’ten Emanet Kurumsal’ı seçip 2earl hesabınızla girin.',
+      'Emanet’e davetle girilir. Kurumunuz zaten kullanıyorsa sağ üstteki Giriş’ten Emanet Kurumsal’ı seçip hesabınızla girin.',
     agentsTag: 'Emanet Saha',
     agentsH: 'Saha görevlileri',
     agents: [
@@ -451,7 +450,7 @@ const FRONT: Record<Lang, Front> = {
       ],
       [
         'Nasıl giriş yapılır?',
-        'Sağ üstteki Giriş’ten, 2earl hesabınızla: kurumların ekipleri Emanet Kurumsal’ı, saha görevlileri Emanet Saha’yı seçer.',
+        'Sağ üstteki Giriş’ten, hesabınızla: kurumların ekipleri Emanet Kurumsal’ı, saha görevlileri Emanet Saha’yı seçer.',
       ],
       [
         'Aracı kim yakalıyor?',
@@ -519,13 +518,13 @@ const FRONT: Record<Lang, Front> = {
     companies: [
       'No fee for vehicles that aren’t delivered; the fee is fixed when you add the vehicle.',
       'Form, CSV, API and webhooks; a timeline and custody documents for every case.',
-      'Your team signs in with 2earl accounts, two-step verification and roles.',
+      'Your team signs in with their own accounts, two-step verification and roles.',
       'Data in the EU, under an agreement written for KVKK and banks’ outsourcing rules.',
     ],
     companiesCta: 'Ask for an invitation',
     companiesSignin: 'Kurumsal sign in',
     companiesAsk:
-      'Emanet is by invitation. If your company already uses it, choose Emanet Kurumsal under Sign in at the top and use your 2earl account.',
+      'Emanet is by invitation. If your company already uses it, choose Emanet Kurumsal under Sign in at the top and use your account.',
     agentsTag: 'Emanet Saha',
     agentsH: 'Field agents',
     agents: [
@@ -579,7 +578,7 @@ const FRONT: Record<Lang, Front> = {
       ],
       [
         'How do we sign in?',
-        'From Sign in at the top, with your 2earl account: company teams choose Emanet Kurumsal, field agents choose Emanet Saha.',
+        'From Sign in at the top, with your account: company teams choose Emanet Kurumsal, field agents choose Emanet Saha.',
       ],
       [
         'Who seizes the vehicle?',

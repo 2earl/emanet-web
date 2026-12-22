@@ -206,5 +206,38 @@ describe('emanet.dev', () => {
     expect(login).toContain('hreflang="x-default" href="https://emanet.dev/giris"');
     expect(giris).toContain('name="theme-color" media="(prefers-color-scheme: light)"');
     expect(giris).toContain('name="theme-color" media="(prefers-color-scheme: dark)"');
+    expect(giris).toContain('<meta name="robots" content="noindex, nofollow">');
+    expect(login).toContain('<meta name="robots" content="noindex, nofollow">');
+  });
+
+  it('gives legal pages structured data, accessible table regions, TOC and legal navigation', async () => {
+    const html = await (await get('/gizlilik')).text();
+    const blocks = [
+      ...html.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g),
+    ].map((m) => JSON.parse(m[1] ?? '{}') as Record<string, unknown>);
+    expect(blocks.map((b) => b['@type'])).toEqual(['WebPage', 'BreadcrumbList']);
+    expect(html).toContain('role="region" aria-labelledby="b2-h"');
+    expect(html).toContain('class="toc" aria-label="İçindekiler"');
+    expect(html).toContain('class="legal-nav"');
+    expect(html).toContain('<a href="/gizlilik" aria-current="page">');
+    expect((await get('/kvkk')).headers.get('Location')).toBe('/kvkk-basvuru');
+  });
+
+  it('renders bilingual noindex 404 pages without canonical or inline styles', async () => {
+    const tr404 = await get('/nope');
+    expect(tr404.status).toBe(404);
+    expect(tr404.headers.get('Cache-Control')).toBe('no-store');
+    const trHtml = await tr404.text();
+    expect(trHtml).toContain('<html lang="tr">');
+    expect(trHtml).toContain('<meta name="robots" content="noindex, nofollow">');
+    expect(trHtml).not.toContain('<link rel="canonical"');
+    expect(trHtml).not.toContain(' style="');
+
+    const en404 = await get('/en/missing');
+    expect(en404.status).toBe(404);
+    const enHtml = await en404.text();
+    expect(enHtml).toContain('<html lang="en">');
+    expect(enHtml).toContain('This page does not exist.');
+    expect(enHtml).toContain('href="/en"');
   });
 });

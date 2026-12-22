@@ -81,12 +81,13 @@ export function createApp() {
     }),
   );
 
-  // Old English-looking addresses people may guess.
+  // Old English-looking or shorthand addresses people may guess.
   for (const [from, to] of [
     ['/privacy', '/gizlilik'],
     ['/terms', '/kullanim-sartlari'],
     ['/cookies', '/cerezler'],
     ['/imprint', '/kunye'],
+    ['/kvkk', '/kvkk-basvuru'],
   ] as const) {
     app.get(from, (c) => c.redirect(to, 301));
   }
@@ -149,7 +150,9 @@ export function createApp() {
     const asset = await c.env.ASSETS.fetch(c.req.raw);
     if (asset.status !== 404) return asset;
     const d = await details(c.env);
-    return c.html(notFound(d.raw, d.draft), 404);
+    const lang = c.req.path === '/en' || c.req.path.startsWith('/en/') ? 'en' : 'tr';
+    c.header('Cache-Control', 'no-store');
+    return c.html(notFound(d.raw, d.draft, lang), 404);
   });
 
   return app;
